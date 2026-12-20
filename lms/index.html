@@ -57,6 +57,9 @@
           const loginIntent=(()=>{try{return JSON.parse(sessionStorage.getItem('uvLoginDestination')||'null')}catch(_){return null}})();
           if(loginIntent&&loginIntent.destination==='portal'&&!document.querySelector('.login-page')){
             sessionStorage.removeItem('uvLoginDestination');
+            if(loginIntent.role==='student'){
+              try{sessionStorage.setItem('uvPortal','1');sessionStorage.setItem('uvPortalUser','2023413');}catch(_){}
+            }
             location.href=portalTargets[loginIntent.role==='doctor'?'doctor':'student'];
           }
         }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
