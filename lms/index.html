@@ -10,16 +10,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-9"></script>
+    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-10"></script>
     <style>
-      .uv-destination{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 18px;padding:12px 13px 13px;border:1px solid #e8ddd3;border-radius:13px;background:linear-gradient(135deg,#f7f1eb,#fffdfa);animation:uv-subnav-open .2s ease-out}
-      .uv-subnav-label{grid-column:1/-1;margin:0 2px 1px;color:#8a6b5d;font:700 10px Manrope,DM Sans,sans-serif;letter-spacing:.11em;text-transform:uppercase}
-      .uv-destination button{min-height:42px;border:1px solid #ded8cf;border-radius:10px;background:#fff;color:#62564c;font:600 13px inherit;cursor:pointer;transition:.18s}
-      .uv-destination button:hover{border-color:#795547;color:#795547;transform:translateY(-1px)}
+      .uv-destination{display:flex;gap:10px;margin:14px 0 18px}
+      .uv-destination button{flex:1;min-height:42px;border:1px solid #ded8cf;border-radius:10px;background:#fff;color:#62564c;font:600 13px inherit;cursor:pointer;transition:.18s}
+      .uv-destination button:hover{border-color:#795547;color:#795547}
       .uv-destination button[aria-pressed="true"]{background:#795547;border-color:#795547;color:#fff;box-shadow:0 5px 14px #79554733}
-      .uv-destination button[hidden]{display:none}
-      @keyframes uv-subnav-open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-      @media(max-width:600px){.uv-destination{margin:0 0 14px;gap:7px;padding:10px}.uv-destination button{min-height:40px}}
+      @media(max-width:600px){.uv-destination{margin:10px 0 14px}}
       /* Admin workspace readability and hierarchy */
       .theme-admin{font-size:14px}
       .theme-admin .page-heading h1{font-family:Manrope,DM Sans,sans-serif;font-size:clamp(28px,2.2vw,34px);letter-spacing:-1px;line-height:1.15}
@@ -168,6 +165,14 @@
     </script>
     <link rel="stylesheet" href="./assets/index-CVqsRNZV.css">
     <style>
+      /* Expandable role navigation groups for student, faculty, and admin */
+      .side-nav .nav-heading{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin:0 0 3px;border:0;border-radius:7px;background:transparent;color:var(--c-a39a93,#a39a93);font:700 10px Manrope,DM Sans,sans-serif;letter-spacing:1.1px;text-align:left;cursor:pointer;transition:background .18s,color .18s}
+      .side-nav .nav-heading:hover,.side-nav .nav-group.expanded>.nav-heading{color:var(--brand-dark);background:var(--brand-soft)}
+      .side-nav .nav-heading-chevron{flex:none;transition:transform .2s ease}
+      .side-nav .nav-group.expanded .nav-heading-chevron{transform:rotate(180deg)}
+      .side-nav .nav-subitems{padding:2px 0 1px 5px;border-left:2px solid var(--brand-soft);margin-left:10px;animation:uv-nav-expand .18s ease-out}
+      @keyframes uv-nav-expand{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+      .side-nav .nav-subitems .nav-item{font-size:13px;padding-top:9px;padding-bottom:9px}
       /* uniVerse brand: the LMS uses the site's own logo mark */
       .logo-mark{
         border:0 !important;border-radius:0 !important;transform:none !important;
