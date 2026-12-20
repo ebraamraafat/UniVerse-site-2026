@@ -10,13 +10,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-3"></script>
+    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-4"></script>
     <style>
       .uv-destination{display:flex;gap:10px;margin:14px 0 18px}
       .uv-destination button{flex:1;min-height:42px;border:1px solid #ded8cf;border-radius:10px;background:#fff;color:#62564c;font:600 13px inherit;cursor:pointer;transition:.18s}
       .uv-destination button:hover{border-color:#795547;color:#795547}
       .uv-destination button[aria-pressed="true"]{background:#795547;border-color:#795547;color:#fff;box-shadow:0 5px 14px #79554733}
       @media(max-width:600px){.uv-destination{margin:10px 0 14px}}
+      /* Admin workspace readability and hierarchy */
+      .theme-admin{font-size:14px}
+      .theme-admin .page-heading h1{font-family:Manrope,DM Sans,sans-serif;font-size:clamp(28px,2.2vw,34px);letter-spacing:-1px;line-height:1.15}
+      .theme-admin .page-heading p{font-size:14px;line-height:1.55}
+      .theme-admin .eyebrow{font-size:10px;letter-spacing:1.35px}
+      .theme-admin .nav-heading{font-size:10px}
+      .theme-admin .nav-item{font-size:13px}
+      .theme-admin .workspace-label b{font-size:12px}
+      .theme-admin .workspace-label small{font-size:10px}
+      .theme-admin .platform-mode-banner{font-size:13px}
+      .theme-admin .platform-mode-banner p{font-size:12px;line-height:1.5}
+      .theme-admin .stat-label{font-size:12px}
+      .theme-admin .stat-value{font-size:27px}
+      .theme-admin .stat-note{font-size:11px}
+      .theme-admin .data-table{font-size:12px}
+      .theme-admin .data-table th{font-size:10px;letter-spacing:.65px}
+      .theme-admin .data-table td{padding-top:13px;padding-bottom:13px;line-height:1.45}
+      .theme-admin .data-table td small{display:block;margin-top:3px;font-size:11px}
+      .theme-admin .panel{border-radius:14px}
+      .theme-admin .people-toolbar{gap:14px}
+      @media(max-width:700px){.theme-admin .page-heading h1{font-size:27px}.theme-admin .data-table{min-width:660px}.theme-admin .stats-grid{gap:10px}}
     </style>
     <script>
       // Keep LMS/Portal as the selected destination, then route after LMS sign-in succeeds.
