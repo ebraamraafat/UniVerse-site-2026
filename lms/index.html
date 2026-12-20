@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-5"></script>
+    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-6"></script>
     <style>
       .uv-destination{display:flex;gap:10px;margin:14px 0 18px}
       .uv-destination button{flex:1;min-height:42px;border:1px solid #ded8cf;border-radius:10px;background:#fff;color:#62564c;font:600 13px inherit;cursor:pointer;transition:.18s}
@@ -84,6 +84,33 @@
       @media(max-width:900px){.theme-admin .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:700px){.theme-admin .page-heading{margin-bottom:17px}.theme-admin .page-heading h1{font-size:29px}.theme-admin .page-heading p{font-size:14px}.theme-admin .data-table{min-width:660px}.theme-admin .stats-grid{gap:10px}.theme-admin .stat-card{min-height:120px;padding:14px}.theme-admin .panel{border-radius:12px}}
       @media(prefers-reduced-motion:reduce){.theme-admin *{scroll-behavior:auto!important;transition:none!important}}
+      .theme-admin .admin-filter-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+      .theme-admin .admin-filter-row .filter-chip{padding:8px 11px;font-size:12px;border-radius:8px}
+      .theme-admin .review-actions{display:flex;gap:6px;align-items:center}
+      .theme-admin .review-actions .btn{padding:7px 9px;font-size:11px}
+      .theme-admin .status-pill{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700}
+      .theme-admin .settings-grid{gap:16px}
+      .theme-admin .settings-card{padding:20px}
+      .theme-admin .settings-card .settings-fields label{font-size:12px}
+      .theme-admin .settings-card .settings-fields input{min-height:42px;font-size:13px}
+      .system-health-list{display:grid;gap:12px;margin-top:16px}
+      .system-health-list>div{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:9px;padding:11px 12px;border:1px solid #eee8e2;border-radius:10px;background:#fff}
+      .system-health-list .health-dot{width:9px;height:9px;border-radius:50%;background:#4e9a68;box-shadow:0 0 0 3px #4e9a6818}
+      .system-health-list .health-dot.health-warn{background:#d08a3c;box-shadow:0 0 0 3px #d08a3c18}
+      .system-health-list b,.system-health-list span:last-child{font-size:12px}
+      .system-health-list span:last-child{color:#766e68}
+      .system-settings-help{margin:13px 0 0;color:#716962;font-size:12px;line-height:1.55}
+      .admin-notification-center{min-width:min(620px,calc(100vw - 44px))}
+      .admin-notification-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+      .admin-notification-head h2{margin:4px 0;font:700 25px Manrope,DM Sans,sans-serif}
+      .admin-notification-head p{margin:0;color:#716962;font-size:13px}
+      .admin-notification-list{display:grid;gap:9px}
+      .admin-notification-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px;border:1px solid #eee8e2;border-radius:12px;background:#fff}
+      .admin-notification-item.unread{border-color:#e2cdbb;background:#fffcf9}
+      .admin-notification-item b{font-size:13px}
+      .admin-notification-item p{margin:4px 0;color:#746b64;font-size:12px}
+      .admin-notification-item small{color:#93887f;font-size:11px}
+      @media(max-width:700px){.theme-admin .admin-filter-row{width:100%;overflow:auto;flex-wrap:nowrap}.admin-notification-center{min-width:0}.admin-notification-head{align-items:flex-start;flex-direction:column}.admin-notification-item{grid-template-columns:34px minmax(0,1fr)}.admin-notification-item .link-btn{grid-column:2}}
     </style>
     <script>
       // Keep LMS/Portal as the selected destination, then route after LMS sign-in succeeds.
