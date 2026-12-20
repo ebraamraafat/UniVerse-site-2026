@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UniVerse Paperless · طلباتي | جامعة UniVerse</title>
+<meta name="description" content="UniVerse Paperless: كل طلباتك وأعذارك وتظلماتك إلكترونيًا، مع متابعة الحالة خطوة بخطوة.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" href="assets/logo-96.png" sizes="96x96">
+<style>
+@font-face{font-family:'SG';src:url(assets/fonts/SpaceGrotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'UVArabic';src:url(assets/fonts/PlexArabic-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'UVArabic';src:url(assets/fonts/PlexArabic-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'UVArabic';src:url(assets/fonts/PlexArabic-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--ink:#241a17;--mut:#8a7c72;--line:#e6ded3;--paper:#faf7f2;--card:#fff;--crim:#795547;--bark:#5c4034;--soft:#f3ece3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'UVArabic',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.lat{font-family:'SG',system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;letter-spacing:.01em}
+
+/* ---------- login ---------- */
+.lg{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh}
+.lg-art{position:relative;overflow:hidden;background:#3a2a23;display:flex;align-items:stretch}
+.lg-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,15,11,.94) 6%,rgba(46,26,20,.66) 48%,rgba(60,32,26,.3)),radial-gradient(120% 80% at 78% 8%,rgba(121,85,71,.3),transparent 60%)}
+.lg-art-in{position:relative;z-index:1;padding:40px 48px 52px;color:#fff;width:100%;display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+.lg-brand{display:inline-flex;align-items:center;gap:11px;color:#fff}
+.lg-brand img{width:46px;height:auto;filter:brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.lg-brand span{font-family:'SG';font-weight:700;font-size:21px;letter-spacing:-.02em}
+.lg-quote p{margin:0 0 14px;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:#e3b98f}
+.lg-quote h1{margin:0 0 12px;font-size:clamp(26px,2.6vw,38px);line-height:1.28;font-weight:700}
+.lg-quote span{display:block;font-size:14.5px;color:rgba(255,255,255,.8);max-width:36ch}
+.lg-form{display:flex;align-items:center;justify-content:center;padding:48px 32px;background:radial-gradient(90% 70% at 100% 0%,#fdf3ea 0%,transparent 55%),linear-gradient(180deg,#fbf7f1,#f7f1e8)}
+.lg-card{width:100%;max-width:404px}
+.lg-k{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--crim);margin-bottom:12px}
+.lg-card h2{margin:0 0 10px;font-size:clamp(24px,2.4vw,30px);font-weight:700;position:relative;padding-bottom:14px}
+.lg-card h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:52px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--crim),#c9865c)}
+.lg-sub{margin:0 0 26px;font-size:14px;color:var(--mut)}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:12.5px;font-weight:700;margin-bottom:7px;color:#4a3a32}
+.fld input{width:100%;height:52px;padding:0 16px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #e3d8ca;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.fld input:focus{outline:none;border-color:var(--crim);box-shadow:0 0 0 3px rgba(121,85,71,.1)}
+.lg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 20px;font-size:12.5px}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#4a3a32;font-weight:600}
+.chk input{width:17px;height:17px;accent-color:var(--crim);margin:0}
+.lg-btn{width:100%;height:54px;border:0;border-radius:12px;background:linear-gradient(180deg,#8a6455,#5f4238);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 14px 28px -14px rgba(121,85,71,.85)}
+.lg-btn:hover{filter:brightness(1.04)}
+.lg-err{margin:0 0 14px;padding:11px 14px;border-radius:10px;background:rgba(121,85,71,.07);border:1px solid rgba(121,85,71,.22);color:var(--crim);font-size:12.5px;font-weight:600}
+.lg-demo{margin-top:22px;padding:15px 17px;border-radius:12px;background:linear-gradient(180deg,#fdf6ef,#f8efe4);border:1px dashed #d8c3ab;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.lg-demo b{font-size:12px;letter-spacing:.06em;color:var(--bark);width:100%}
+.lg-demo span{font-size:12.5px;color:#5d4a40}
+.lg-demo bdi{font-family:'SG';font-weight:700;color:var(--ink)}
+.lg-back{display:inline-block;margin-top:26px;font-size:13px;font-weight:700;color:var(--mut)}
+.lg-back:hover{color:var(--crim)}
+
+/* ---------- app ---------- */
+#app[hidden]{display:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1160px;margin:0 auto;padding:13px 26px;display:flex;align-items:center;gap:16px}
+.tb-brand{display:inline-flex;align-items:center;gap:10px;font-family:'SG';font-weight:700;font-size:17px;letter-spacing:-.02em}
+.tb-brand img{width:30px;height:auto}
+.tb-tag{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--crim);background:var(--soft);border:1px solid #e8dbcb;padding:4px 9px;border-radius:99px}
+.tb-me{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.tb-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(160deg,#8a6455,#5c4034);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.tb-out{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-size:12.5px;font-weight:700;color:#4a3a32;cursor:pointer}
+.tb-out:hover{border-color:var(--crim);color:var(--crim)}
+.wrap{max-width:1160px;margin:0 auto;padding:34px 26px 70px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin-bottom:22px}
+.head h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.01em}
+.head p{margin:0;color:var(--mut);font-size:14px}
+.new{margin-inline-start:auto;height:46px;padding:0 22px;border:0;border-radius:12px;background:linear-gradient(180deg,#8a6455,#5f4238);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 12px 24px -14px rgba(121,85,71,.9)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-family:'SG';font-size:26px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--mut)}
+.stat.p b{color:#a9762f}.stat.a b{color:#4c7a53}.stat.r b{color:#a3503f}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-size:13px;font-weight:600;color:#4a3a32;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--crim);border-color:var(--crim);color:#fff}
+.search{margin-inline-start:auto;position:relative}
+.search input{height:42px;width:240px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 14px;font-family:inherit;font-size:13.5px;color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--crim);box-shadow:0 0 0 3px rgba(121,85,71,.09)}
+.list{display:flex;flex-direction:column;gap:12px}
+.req{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.req:hover{border-color:#dccdbc}
+.req.open{border-color:var(--crim);box-shadow:0 12px 30px -22px rgba(36,26,23,.5)}
+.req-h{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;background:none;border:0;width:100%;text-align:start}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--crim)}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.req-t{min-width:0;flex:1}
+.req-t b{display:block;font-size:14.5px;font-weight:700;margin-bottom:3px}
+.req-t small{display:block;color:var(--mut);font-size:12.5px}
+.pill{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap}
+.pill.p{background:#fdf3e3;color:#a9762f;border:1px solid #f0dfc2}
+.pill.a{background:#edf3ec;color:#4c7a53;border:1px solid #d6e3d6}
+.pill.r{background:#fbeeea;color:#a3503f;border:1px solid #f0d8d1}
+.chev{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;transition:transform .18s}
+.req.open .chev{transform:rotate(180deg)}
+.req-b{display:none;border-top:1px solid var(--line);padding:16px 18px 18px;background:#fdfbf8}
+.req.open .req-b{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 22px;margin-bottom:16px}
+.kv span{display:block;font-size:11.5px;color:var(--mut);margin-bottom:3px}
+.kv b{font-size:13.5px;font-weight:600}
+.note{margin:0 0 16px;padding:12px 14px;border-radius:11px;background:#fff;border:1px solid var(--line);font-size:13px;color:#4a3a32}
+.steps{display:flex;gap:0;margin:0;padding:0;list-style:none}
+.steps li{flex:1;position:relative;padding-top:20px;font-size:12px;color:var(--mut)}
+.steps li::before{content:"";position:absolute;top:5px;inset-inline-start:0;width:100%;height:2px;background:var(--line)}
+.steps li::after{content:"";position:absolute;top:0;inset-inline-start:0;width:12px;height:12px;border-radius:50%;background:#d9cec2;box-shadow:0 0 0 3px #fdfbf8}
+.steps li.on{color:var(--ink);font-weight:600}
+.steps li.on::before{background:var(--crim)}
+.steps li.on::after{background:var(--crim)}
+.steps li:last-child::before{display:none}
+.empty{padding:40px;text-align:center;color:var(--mut);background:#fff;border:1px dashed #ddcfc0;border-radius:16px}
+
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(30,20,16,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.mask.on{display:flex}
+.sheet{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
+.sheet h3{margin:0 0 4px;font-size:20px}
+.sheet p.s{margin:0 0 18px;color:var(--mut);font-size:13px}
+.sheet label{display:block;margin-bottom:12px;font-size:12.5px;font-weight:700;color:#4a3a32}
+.sheet select,.sheet textarea,.sheet input{width:100%;margin-top:6px;border:1px solid #e3d8ca;border-radius:11px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.sheet textarea{min-height:96px;resize:vertical}
+.sheet select:focus,.sheet textarea:focus,.sheet input:focus{outline:none;border-color:var(--crim);box-shadow:0 0 0 3px rgba(121,85,71,.09)}
+.sheet-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.btn-line{border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 20px;font-size:13.5px;font-weight:700;cursor:pointer;color:#4a3a32}
+.btn-fill{border:0;border-radius:11px;padding:12px 24px;font-size:13.5px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(180deg,#8a6455,#5f4238)}
+.toast{position:fixed;inset-inline-start:50%;transform:translateX(50%) translateY(20px);bottom:26px;background:#2b201b;color:#fff;padding:12px 20px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:translateX(50%) translateY(0)}
+@media(max-width:900px){
+  .lg{grid-template-columns:1fr}
+  .lg-art{min-height:220px}
+  .lg-art-in{padding:26px 24px 28px}
+  .lg-quote span{display:none}
+  .lg-form{padding:34px 20px 44px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding:26px 18px 60px}
+  .top-in{padding:11px 16px}
+  .search{margin:0;width:100%}
+  .search input{width:100%}
+  .head .new{margin-inline-start:0;width:100%}
+}
+@media(max-width:700px){
+  .tb-tag{display:none}
+  .tb-me{gap:8px;font-size:12px}
+  .tb-me>span:not(.tb-av){max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-out{padding:7px 11px}
+  .req-h{gap:10px;padding:14px}
+  .pill{font-size:11px;padding:4px 9px}
+  .ic{width:38px;height:38px}
+  .steps li{font-size:11px}
+}
+
+/* role switch on login */
+.seg{display:inline-flex;background:#fff;border:1px solid #e3d8ca;border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.seg button{border:0;background:none;padding:9px 20px;border-radius:9px;font-size:13.5px;font-weight:700;color:#4a3a32;cursor:pointer}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#8a6455,#5f4238);color:#fff;box-shadow:0 6px 14px -8px rgba(121,85,71,.9)}
+/* doctor tabs */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 20px}
+.tabs button{border:0;background:none;padding:12px 18px;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed="true"]{color:var(--crim);border-bottom-color:var(--crim)}
+.tabs .cnt{display:inline-block;margin-inline-start:7px;background:var(--crim);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-family:'SG';vertical-align:1px}
+/* inbox card */
+.who{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin-bottom:2px}
+.who b{color:var(--ink);font-size:13.5px}
+.file{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--crim);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 12px;margin-bottom:14px}
+.decide{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.decide button{border-radius:11px;padding:11px 20px;font-size:13.5px;font-weight:700;cursor:pointer}
+.ok{background:#edf3ec;color:#3f6b46;border:1px solid #cfe0cf}
+.ok:hover{background:#e2ece1}
+.no{background:#fbeeea;color:#a3503f;border:1px solid #f0d8d1}
+.no:hover{background:#f7e3dd}
+.done-note{font-size:12.5px;color:var(--mut);font-weight:600}
+@media(max-width:700px){ .tabs button{padding:11px 12px;font-size:13px} }
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- ===== login ===== -->
+<main class="lg" id="lg">
+  <section class="lg-art">
+    <img src="assets/photos/campus-exterior-2.webp" alt="مبنى الجامعة" width="1280" height="640" decoding="async">
+    <div class="lg-art-in">
+      <a class="lg-brand" href="index.html"><img src="assets/logo.svg" alt="UniVerse" width="192" height="143" decoding="async"><span><b>Uni</b>Verse</span></a>
+      <div class="lg-quote">
+        <p>UNIVERSE PAPERLESS</p>
+        <h1>طلباتك الورقية<br>بقت أونلاين</h1>
+        <span>قدّم طلبك من موبايلك وتابع حالته خطوة بخطوة: قيد المراجعة، معتمد، أو مرفوض مع السبب.</span>
+      </div>
+    </div>
+  </section>
+  <section class="lg-form">
+    <div class="lg-card">
+      <span class="lg-k">UNIVERSE PAPERLESS</span>
+      <h2>تسجيل الدخول</h2>
+      <p class="lg-sub">ادخل برقمك الجامعي وكلمة المرور عشان تشوف طلباتك، أو ادخل كدكتور عشان تراجع طلبات الطلبة.</p>
+      <div class="seg" role="group" aria-label="نوع الحساب">
+        <button type="button" id="rs" aria-pressed="true">طالب</button>
+        <button type="button" id="rd" aria-pressed="false">دكتور</button>
+      </div>
+      <form id="lf" novalidate>
+        <label class="fld"><span>الرقم الجامعي أو اسم المستخدم</span>
+          <input id="u" type="text" autocomplete="username" placeholder="2023413" required></label>
+        <label class="fld"><span>كلمة المرور</span>
+          <input id="p" type="password" autocomplete="current-password" placeholder="••••••••" required></label>
+        <div class="lg-row">
+          <label class="chk"><input type="checkbox" id="r" checked><span>تذكرني على هذا الجهاز</span></label>
+          <a href="contact.html#support">نسيت كلمة المرور؟</a>
+        </div>
+        <p class="lg-err" id="err" role="alert" hidden>الرقم الجامعي أو كلمة المرور غير صحيحة. جرّب البيانات التجريبية تحت.</p>
+        <button class="lg-btn" type="submit">دخول</button>
+      </form>
+      <div class="lg-demo">
+        <b>بيانات تجريبية للتجربة</b>
+        <span id="dlab">الرقم الجامعي</span> <bdi id="dusr">2023413</bdi>
+        <span>كلمة المرور <bdi>Uni@2026</bdi></span>
+      </div>
+      <a class="lg-back" href="index.html">رجوع للصفحة الرئيسية</a>
+    </div>
+  </section>
+</main>
+
+<!-- ===== app ===== -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <a class="tb-brand" href="index.html"><img src="assets/logo.svg" alt="UniVerse" width="192" height="143">UniVerse</a>
+      <span class="tb-tag">PAPERLESS · بلا ورق</span>
+      <div class="tb-me">
+        <span class="tb-av" id="av">أم</span>
+        <span id="me">أحمد مصطفى · <bdi class="lat">2023413</bdi></span>
+        <button class="tb-out" id="out" type="button">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>طلباتي</h1>
+        <p>كل طلباتك وأعذارك وتظلماتك في مكان واحد، وتقدر تتابع حالة كل طلب.</p>
+      </div>
+      <button class="new" id="newBtn" type="button">+ طلب جديد</button>
+    </div>
+
+    <div class="tabs" id="tabs" hidden>
+      <button type="button" id="tabMine" aria-pressed="true">طلباتي</button>
+      <button type="button" id="tabIn" aria-pressed="false">طلبات الطلبة <span class="cnt" id="inCnt">0</span></button>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><b id="s-all">0</b><span>إجمالي الطلبات</span></div>
+      <div class="stat p"><b id="s-p">0</b><span>قيد المراجعة</span></div>
+      <div class="stat a"><b id="s-a">0</b><span>معتمد</span></div>
+      <div class="stat r"><b id="s-r">0</b><span>مرفوض</span></div>
+    </div>
+
+    <div class="bar">
+      <div class="chips" id="chipsWrap" role="group" aria-label="تصفية بالحالة">
+        <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+        <button class="chip" data-f="p" aria-pressed="false">قيد المراجعة</button>
+        <button class="chip" data-f="a" aria-pressed="false">معتمد</button>
+        <button class="chip" data-f="r" aria-pressed="false">مرفوض</button>
+      </div>
+      <div class="search"><input id="q" type="search" placeholder="ابحث بنوع الطلب أو المقرر" aria-label="بحث"></div>
+    </div>
+
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty" hidden>مفيش طلبات مطابقة للفلتر ده.</div>
+  </div>
+
+  <div class="mask" id="mask" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="sheet">
+      <h3 id="mt">طلب جديد</h3>
+      <p class="s">اختار نوع الطلب واكتب التفاصيل، وهيتراجع من المسؤول المختص.</p>
+      <label>نوع الطلب
+        <select id="nt">
+          <option>إعفاء من مقرر</option>
+          <option>تأجيل امتحان</option>
+          <option>إعادة تصحيح</option>
+          <option>إفادة قيد</option>
+          <option>تعديل بيانات</option>
+          <option>تظلم على نتيجة</option>
+          <option>إذن غياب</option>
+        </select>
+      </label>
+      <label>المقرر (اختياري)
+        <select id="nc">
+          <option value="">بدون مقرر</option>
+          <option>CMPn335 · Operating Systems</option>
+          <option>CMPn323 · Data Base Management</option>
+          <option>CMPn324 · Computer Networks</option>
+          <option>CMPn321 · Computer Architecture</option>
+        </select>
+      </label>
+      <label>التفاصيل
+        <textarea id="nn" placeholder="اكتب سبب الطلب وأي تفاصيل تساعد في المراجعة"></textarea>
+      </label>
+      <label>مرفق (اختياري)
+        <input id="nf" type="file">
+      </label>
+      <div class="sheet-foot">
+        <button class="btn-line" id="cancel" type="button">إلغاء</button>
+        <button class="btn-fill" id="send" type="button">إرسال الطلب</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">تم إرسال الطلب، وهو دلوقتي قيد المراجعة.</div>
+</div>
+
+<script>
+(function(){
+  var ACCOUNTS={
+    student:{u:'2023413',p:'Uni@2026',name:'أحمد مصطفى',sid:'2023413',av:'أم',label:'طالب · هندسة حاسبات'},
+    doctor:{u:'1002',p:'Uni@2026',name:'د. هاني عبد الرحمن',sid:'1002',av:'هع',label:'دكتور · CMPn335'}
+  };
+  var mode='student', state={role:null,tab:'mine'};
+  var lg=document.getElementById('lg'), app=document.getElementById('app');
+  var lf=document.getElementById('lf'), u=document.getElementById('u'), p=document.getElementById('p'), err=document.getElementById('err');
+  var rs=document.getElementById('rs'), rd=document.getElementById('rd');
+  var dlab=document.getElementById('dlab'), dusr=document.getElementById('dusr');
+
+  function setMode(m){
+    mode=m;
+    rs.setAttribute('aria-pressed', m==='student'?'true':'false');
+    rd.setAttribute('aria-pressed', m==='doctor'?'true':'false');
+    dlab.textContent = m==='student'?'الرقم الجامعي':'اسم المستخدم';
+    dusr.textContent = ACCOUNTS[m].u;
+    u.value=ACCOUNTS[m].u; p.value=ACCOUNTS[m].p; err.hidden=true;
+  }
+  rs.addEventListener('click',function(){ setMode('student'); });
+  rd.addEventListener('click',function(){ setMode('doctor'); });
+
+  function enter(role){
+    state.role=role; state.tab='mine';
+    q=''; var qi=document.getElementById('q'); if(qi) qi.value='';
+    var a=ACCOUNTS[role];
+    document.getElementById('av').textContent=a.av;
+    document.getElementById('me').innerHTML=a.name+' · <bdi class="lat">'+a.sid+'</bdi> <span style="opacity:.7">('+a.label+')</span>';
+    lg.style.display='none'; app.hidden=false;
+    document.getElementById('tabs').hidden = role!=='doctor';
+    document.getElementById('tabMine').setAttribute('aria-pressed','true');
+    document.getElementById('tabIn').setAttribute('aria-pressed','false');
+    render(); window.scrollTo(0,0);
+  }
+  try{
+    var saved=sessionStorage.getItem('uvPaperless');
+    if(saved==='student'||saved==='doctor'){ enter(saved); }
+  }catch(e){}
+  setMode('student');
+
+  lf.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var a=ACCOUNTS[mode];
+    var okU=u.value.replace(/[^0-9A-Za-z.]/g,'').toLowerCase()===a.u.toLowerCase();
+    var okP=p.value.trim().toLowerCase()===a.p.toLowerCase();
+    if(!okU||!okP){ err.hidden=false; p.focus(); return; }
+    err.hidden=true;
+    try{ sessionStorage.setItem('uvPaperless',mode); }catch(e){}
+    enter(mode);
+  });
+  [u,p].forEach(function(el){ el.addEventListener('input',function(){ err.hidden=true; }); });
+  document.getElementById('out').addEventListener('click',function(){
+    try{ sessionStorage.removeItem('uvPaperless'); }catch(e){}
+    app.hidden=true; lg.style.display=''; setMode('student');
+  });
+
+  var ICONS={
+    doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>'
+  };
+
+  var MY=[
+    {id:'REQ-2026-1184', type:'إعفاء من مقرر', course:'CS101 · مقدمة الحاسب', date:'12 ديسمبر 2026', st:'a', icon:'check', rev:'شؤون الطلاب · أ. هدى سامي', note:'تم اعتماد الإعفاء بعد مراجعة كشف الدرجات المعتمد من الجامعة السابقة. النتيجة ظهرت في سجلك الأكاديمي.'},
+    {id:'REQ-2026-1179', type:'تأجيل امتحان (عذر طبي)', course:'CMPn335 · Operating Systems', date:'14 ديسمبر 2026', st:'p', icon:'cal', rev:'د. هاني عبد الرحمن', note:'بانتظار مراجعة التقرير الطبي المرفق. القرار بيطلع قبل موعد الامتحان بـ 48 ساعة.'},
+    {id:'REQ-2026-1171', type:'إعادة تصحيح', course:'CMPn323 · Data Base Management', date:'9 ديسمبر 2026', st:'r', icon:'alert', rev:'د. منى السيد', note:'الطلب مرفوض: الدرجة اتراجعت بالفعل في نفس المقرر مرة واحدة، واللائحة تسمح بمحاولة واحدة بس.'},
+    {id:'REQ-2026-1166', type:'إفادة قيد بالإنجليزية', course:'', date:'5 ديسمبر 2026', st:'a', icon:'doc', rev:'مكتب التسجيل', note:'الإفادة جاهزة للتحميل من قسم المستندات في بوابة الطالب، وصالحة 30 يوم.'},
+    {id:'REQ-2026-1158', type:'تعديل بيانات (رقم الموبايل)', course:'', date:'2 ديسمبر 2026', st:'a', icon:'user', rev:'شؤون الطلاب', note:'تم تحديث رقم الموبايل في سجلك، وأي إشعار هيتبعت على الرقم الجديد.'},
+    {id:'REQ-2026-1147', type:'تظلم على نتيجة', course:'CMPn321 · Computer Architecture', date:'28 نوفمبر 2026', st:'p', icon:'alert', rev:'لجنة التظلمات · أ.د. سامي فؤاد', note:'اتشكلت لجنة مراجعة للورقة، والنتيجة النهائية بتعلن خلال 10 أيام عمل.'},
+    {id:'REQ-2026-1132', type:'إذن غياب', course:'CMPn324 · Computer Networks', date:'20 نوفمبر 2026', st:'a', icon:'cal', rev:'د. طارق فتحي', note:'الغياب اتعذر عن محاضرتين، والنسبة اتعدلت في سجل الحضور.'}
+  ];
+  var DOC=[
+    {id:'REQ-D-2026-0441', type:'طلب إجازة سنوية', course:'', date:'8 ديسمبر 2026', st:'a', icon:'cal', rev:'رئيس القسم · أ.د. سامي فؤاد', note:'الإجازة معتمدة من 26 ديسمبر لـ 2 يناير، واتحدد مدرس بديل لمحاضرات الفترة دي.'},
+    {id:'REQ-D-2026-0437', type:'تعديل موعد سكشن CMPn335', course:'CMPn335 · Operating Systems', date:'3 ديسمبر 2026', st:'a', icon:'cal', rev:'شؤون الطلاب', note:'السكشن اتنقل من الأحد 9:00 للثلاثاء 11:00، والطلاب ات بلغهم على البوابة.'},
+    {id:'REQ-D-2026-0452', type:'طلب قاعة أكبر للامتحان', course:'CMPn323 · Data Base Management', date:'11 ديسمبر 2026', st:'p', icon:'doc', rev:'إدارة القاعات', note:'بانتظار تخصيص قاعة أكبر من إدارة القاعات قبل جدول الامتحانات النهائية.'}
+  ];
+  var INBOX=[
+    {key:'i1', reqId:'REQ-2026-1179', student:'أحمد مصطفى', sid:'2023413', type:'تأجيل امتحان (عذر طبي)', course:'CMPn335 · Operating Systems', date:'14 ديسمبر 2026', icon:'cal', file:'تقرير-طبي.pdf', note:'الطالب بيعتذر عن امتحان الميدتيرم بسبب ظرف صحي، ومرفق التقرير الطبي من المستشفى الجامعي.'},
+    {key:'i2', reqId:null, student:'نورهان عادل', sid:'2023388', type:'عذر مرضي عن امتحان', course:'CMPn323 · Data Base Management', date:'13 ديسمبر 2026', icon:'cal', file:'عذر-مستشفى.pdf', note:'عذر مرضي عن امتحان الكويز الثاني، مع تقرير من دكتور معالج.'},
+    {key:'i3', reqId:'REQ-2026-1147', student:'أحمد مصطفى', sid:'2023413', type:'تظلم على نتيجة', course:'CMPn321 · Computer Architecture', date:'28 نوفمبر 2026', icon:'alert', file:'', note:'الطالب بيطلب مراجعة ورق الامتحان، شايف إن سؤالين اتصححوا غلط.'},
+    {key:'i4', reqId:null, student:'يوسف جمال', sid:'2023402', type:'إعادة تصحيح', course:'CMPn335 · Operating Systems', date:'12 ديسمبر 2026', icon:'alert', file:'', note:'طلب إعادة تصحيح شيت الواجب الثالث.'}
+  ];
+  var LABEL={p:'قيد المراجعة',a:'معتمد',r:'مرفوض'};
+  var decided=0;
+
+  function el(t,c,h){ var n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; }
+  var listEl=document.getElementById('list'), emptyEl=document.getElementById('empty');
+  var chips=document.getElementById('chipsWrap'), statsEl=document.getElementById('stats');
+  var filter='all', q='';
+
+  function isInbox(){ return state.role==='doctor' && state.tab==='inbox'; }
+  function current(){ return isInbox()? INBOX.filter(function(x){return !x.decided;}) : (state.role==='doctor'? DOC : MY); }
+
+  function render(){
+    var inbox=isInbox();
+    var list=current();
+
+    // stats
+    statsEl.hidden = inbox;
+    if(!inbox){
+      var cp=0,ca=0,cr=0;
+      list.forEach(function(r){ if(r.st==='p')cp++; else if(r.st==='a')ca++; else cr++; });
+      document.getElementById('s-all').textContent=list.length;
+      document.getElementById('s-p').textContent=cp;
+      document.getElementById('s-a').textContent=ca;
+      document.getElementById('s-r').textContent=cr;
+    }
+    document.getElementById('chipsWrap').style.display = inbox?'none':'';
+    document.getElementById('inCnt').textContent = INBOX.filter(function(x){return !x.decided;}).length;
+    document.getElementById('tabs').hidden = state.role!=='doctor';
+    document.querySelector('.head h1').textContent = inbox? 'طلبات الطلبة' : 'طلباتي';
+    document.querySelector('.head p').textContent = inbox
+      ? 'الطلبات اللي بانتظار قرارك: تقدر توافق أو ترفض، والقرار بيظهر للطالب على طول.'
+      : 'كل طلباتك وأعذارك وتظلماتك في مكان واحد، وتقدر تتابع حالة كل طلب.';
+
+    var rows=list.filter(function(r){
+      var okF = inbox ? true : (filter==='all' || r.st===filter);
+      var t=((r.type||'')+' '+(r.course||'')+' '+(r.id||'')+' '+(r.student||'')+' '+(r.sid||'')).toLowerCase();
+      return okF && (!q || t.indexOf(q)>-1);
+    });
+    listEl.innerHTML='';
+    emptyEl.hidden = rows.length>0;
+    emptyEl.textContent = inbox? 'مفيش طلبات بانتظار قرارك دلوقتي.' : 'مفيش طلبات مطابقة للفلتر ده.';
+
+    rows.forEach(function(r){
+      var card=el('div','req');
+      var head=el('button','req-h'); head.type='button';
+      var pill = inbox ? '<span class="pill p">بانتظار قرارك</span>' : '<span class="pill '+r.st+'">'+LABEL[r.st]+'</span>';
+      var sub = inbox ? (r.student+' · '+r.sid+' · '+(r.course? r.course+' · ':'')+r.date)
+                      : ((r.course? r.course+' · ':'')+r.date);
+      head.innerHTML =
+        '<span class="ic"><svg viewBox="0 0 24 24">'+(ICONS[r.icon]||ICONS.doc)+'</svg></span>'+
+        '<span class="req-t"><b>'+r.type+'</b><small>'+sub+'</small></span>'+pill+
+        '<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+
+      var body=el('div','req-b');
+      if(inbox){
+        body.innerHTML =
+          '<div class="who">الطالب: <b>'+r.student+'</b> · <bdi class="lat">'+r.sid+'</bdi></div>'+
+          '<div class="grid">'+
+            '<div class="kv"><span>النوع</span><b>'+r.type+'</b></div>'+
+            '<div class="kv"><span>المقرر</span><b>'+r.course+'</b></div>'+
+            '<div class="kv"><span>تاريخ التقديم</span><b>'+r.date+'</b></div>'+
+            '<div class="kv"><span>رقم الطلب</span><b class="lat">'+(r.reqId||'—')+'</b></div>'+
+          '</div>'+
+          '<p class="note">'+r.note+'</p>'+
+          (r.file? '<span class="file"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>'+r.file+'</span>':'')+
+          '<div class="decide">'+
+            '<button class="ok" data-ok="'+r.key+'" type="button">موافقة واعتماد</button>'+
+            '<button class="no" data-no="'+r.key+'" type="button">رفض</button>'+
+          '</div>';
+      }else{
+        var on = r.st==='a' ? 2 : (r.st==='r' ? 2 : 1);
+        body.innerHTML =
+          '<div class="grid">'+
+            '<div class="kv"><span>رقم الطلب</span><b class="lat">'+r.id+'</b></div>'+
+            '<div class="kv"><span>النوع</span><b>'+r.type+'</b></div>'+
+            '<div class="kv"><span>المقرر</span><b>'+(r.course||'—')+'</b></div>'+
+            '<div class="kv"><span>تاريخ التقديم</span><b>'+r.date+'</b></div>'+
+            '<div class="kv"><span>المراجع</span><b>'+r.rev+'</b></div>'+
+            '<div class="kv"><span>الحالة</span><b>'+LABEL[r.st]+'</b></div>'+
+          '</div>'+
+          '<p class="note">'+r.note+'</p>'+
+          '<ul class="steps">'+
+            '<li class="on">تم الإرسال</li>'+
+            '<li class="'+(on>=1?'on':'')+'">قيد المراجعة</li>'+
+            '<li class="'+(on>=2?'on':'')+'">'+(r.st==='r'?'قرار: مرفوض':'قرار: معتمد')+'</li>'+
+          '</ul>';
+      }
+      head.addEventListener('click',function(){ card.classList.toggle('open'); });
+      card.appendChild(head); card.appendChild(body);
+      listEl.appendChild(card);
+    });
+
+    // decision handlers
+    Array.prototype.forEach.call(listEl.querySelectorAll('[data-ok]'),function(b){
+      b.addEventListener('click',function(){ decide(b.getAttribute('data-ok'),'a'); });
+    });
+    Array.prototype.forEach.call(listEl.querySelectorAll('[data-no]'),function(b){
+      b.addEventListener('click',function(){ decide(b.getAttribute('data-no'),'r'); });
+    });
+  }
+
+  function decide(key,act){
+    var item=null;
+    INBOX.forEach(function(x){ if(x.key===key) item=x; });
+    if(!item || item.decided) return;
+    item.decided=act;
+    if(item.reqId){
+      MY.forEach(function(m){
+        if(m.id===item.reqId){
+          m.st=act;
+          m.rev='د. هاني عبد الرحمن';
+          m.note = act==='a'
+            ? 'تم اعتماد الطلب من د. هاني عبد الرحمن بتاريخ '+item.date+'.'
+            : 'تم رفض الطلب من د. هاني عبد الرحمن. تقدر تقدّم تظلم خلال 15 يوم من تاريخ القرار.';
+        }
+      });
+    }
+    decided++;
+    render();
+    var toast=document.getElementById('toast');
+    toast.textContent = act==='a' ? 'تم اعتماد الطلب، وظهر للطالب على طول.' : 'تم رفض الطلب، وظهر للطالب مع السبب.';
+    toast.classList.add('on'); setTimeout(function(){ toast.classList.remove('on'); },2600);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){
+    c.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      filter=c.getAttribute('data-f'); render();
+    });
+  });
+  document.getElementById('q').addEventListener('input',function(e){ q=e.target.value.trim().toLowerCase(); render(); });
+
+  document.getElementById('tabMine').addEventListener('click',function(){
+    state.tab='mine'; q=''; document.getElementById('q').value='';
+    document.getElementById('tabMine').setAttribute('aria-pressed','true');
+    document.getElementById('tabIn').setAttribute('aria-pressed','false');
+    render();
+  });
+  document.getElementById('tabIn').addEventListener('click',function(){
+    state.tab='inbox'; q=''; document.getElementById('q').value='';
+    document.getElementById('tabIn').setAttribute('aria-pressed','true');
+    document.getElementById('tabMine').setAttribute('aria-pressed','false');
+    render();
+  });
+
+  var mask=document.getElementById('mask');
+  document.getElementById('newBtn').addEventListener('click',function(){ mask.classList.add('on'); });
+  document.getElementById('cancel').addEventListener('click',function(){ mask.classList.remove('on'); });
+  mask.addEventListener('click',function(e){ if(e.target===mask) mask.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') mask.classList.remove('on'); });
+
+  document.getElementById('send').addEventListener('click',function(){
+    var t=document.getElementById('nt').value, c=document.getElementById('nc').value;
+    var now=new Date();
+    var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var date=now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+    var item={id:'REQ-2026-'+(1200+Math.floor(Math.random()*700)), type:t, course:c, date:date, st:'p', icon:'doc', rev:'بانتظار تعيين المراجع', note:'تم استلام الطلب، وهو دلوقتي في قائمة المراجعة. هتوصلك رسالة أول ما القرار يطلع.'};
+    (state.role==='doctor'? DOC : MY).unshift(item);
+    mask.classList.remove('on');
+    state.tab='mine';
+    document.getElementById('tabMine').setAttribute('aria-pressed','true');
+    document.getElementById('tabIn').setAttribute('aria-pressed','false');
+    filter='all';
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-f')==='all'?'true':'false'); });
+    render();
+    var toast=document.getElementById('toast');
+    toast.textContent='تم إرسال الطلب، وهو دلوقتي قيد المراجعة.';
+    toast.classList.add('on'); setTimeout(function(){ toast.classList.remove('on'); },2600);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#795547" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <meta name="description" content="UniVerse — your university, in sync." />
+    <title>UniVerse · Learning, in sync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script defer src="./assets/index-CnrHmbx9.js"></script>
+    <style>
+      .uv-destination{display:flex;gap:10px;margin:14px 0 18px}
+      .uv-destination button{flex:1;min-height:42px;border:1px solid #ded8cf;border-radius:10px;background:#fff;color:#62564c;font:600 13px inherit;cursor:pointer;transition:.18s}
+      .uv-destination button:hover{border-color:#795547;color:#795547}
+      .uv-destination button[aria-pressed="true"]{background:#795547;border-color:#795547;color:#fff;box-shadow:0 5px 14px #79554733}
+      @media(max-width:600px){.uv-destination{margin:10px 0 14px}}
+    </style>
+    <script>
+      // Add a destination choice to each role on the LMS sign-in screen.
+      (()=>{
+        const portalTargets={student:"../portal-login.html",doctor:"../doctor.html"};
+        function install(){
+          const picker=document.querySelector('.login-box .role-picker');
+          if(!picker)return;
+          let choices=picker.nextElementSibling;
+          if(!choices||!choices.classList.contains('uv-destination')){
+            choices=document.createElement('div');choices.className='uv-destination';choices.setAttribute('aria-label','Choose a service');
+            choices.innerHTML='<button type="button" data-destination="lms" aria-pressed="true">LMS</button><button type="button" data-destination="portal" aria-pressed="false">Portal</button>';
+            picker.insertAdjacentElement('afterend',choices);
+            choices.addEventListener('click',event=>{
+              const button=event.target.closest('button[data-destination]');if(!button)return;
+              const role=picker.querySelector('[role="tab"][aria-selected="true"]');
+              const roleKey=role&&role.className.includes('selected')?role.textContent.trim().toLowerCase():'';
+              const destination=button.dataset.destination;
+              if(destination==='portal'){
+                const isDoctor=/doctor|ta/i.test(roleKey);
+                location.href=portalTargets[isDoctor?'doctor':'student'];return;
+              }
+              choices.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+            });
+          }
+          const active=picker.querySelector('[role="tab"][aria-selected="true"]');
+          const isAdmin=active&&/administrator/i.test(active.textContent);
+          const portal=choices.querySelector('[data-destination="portal"]');
+          if(portal)portal.hidden=!!isAdmin;
+          choices.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.destination==='lms')));
+        }
+        new MutationObserver(install).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
+        document.addEventListener('DOMContentLoaded',install);install();
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/index-CVqsRNZV.css">
+    <style>
+      /* uniVerse brand: the LMS uses the site's own logo mark */
+      .logo-mark{
+        border:0 !important;border-radius:0 !important;transform:none !important;
+        width:33px;height:25px;color:var(--brand);
+        background:currentColor !important;
+        -webkit-mask:url(./assets/logo.svg) center/contain no-repeat;
+        mask:url(./assets/logo.svg) center/contain no-repeat;
+      }
+      .logo-mark span{display:none !important}
+      .login-brand .logo-mark,
+      .app-shell.theme-student .sidebar .logo-mark,
+      .app-shell.theme-doctor .sidebar .logo-mark,
+      .app-shell.theme-admin .sidebar .logo-mark{color:#fff}
+      .app-shell[data-palette][data-mode] .sidebar .logo-mark{color:var(--p-side-ink)}
+      .login-page[data-palette]:not(.login-black) .login-brand .logo-mark{color:var(--brand-dark)}
+      /* dashboard "My schedule": time-proportional rail, name above the line */
+      .today-panel .timeline{gap:0;padding:16px 2px 2px;overflow:visible}
+      .today-panel .timeline>div{min-width:0;flex:1 1 0;padding:0;gap:7px}
+      .today-panel .timeline>div>span{min-height:2.1em;font:700 13px Manrope,"Segoe UI",Arial,sans-serif;letter-spacing:-.2px;color:inherit}
+      .today-panel .timeline i{height:15px}
+      .today-panel .timeline i:before{left:0 !important;right:0 !important;top:6px;height:2px;border-radius:2px;background:var(--line)}
+      .today-panel .timeline i:after{left:0 !important;top:0;margin-left:-6.5px;width:13px;height:13px;background:var(--brand) !important;box-shadow:0 0 0 3px var(--surface,#fff)}
+      .today-panel .timeline b{font:600 12px "DM Sans","Segoe UI",Arial,sans-serif;color:inherit;opacity:.6;letter-spacing:.2px}
+    </style>
+  </head>
+  <body><div id="root"></div></body>
+</html>
