@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-4"></script>
+    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-5"></script>
     <style>
       .uv-destination{display:flex;gap:10px;margin:14px 0 18px}
       .uv-destination button{flex:1;min-height:42px;border:1px solid #ded8cf;border-radius:10px;background:#fff;color:#62564c;font:600 13px inherit;cursor:pointer;transition:.18s}
@@ -38,6 +38,52 @@
       .theme-admin .panel{border-radius:14px}
       .theme-admin .people-toolbar{gap:14px}
       @media(max-width:700px){.theme-admin .page-heading h1{font-size:27px}.theme-admin .data-table{min-width:660px}.theme-admin .stats-grid{gap:10px}}
+      /* Presentation polish: generous type, clear contrast and calm spacing */
+      .theme-admin{--brand:#80563f;--brand-dark:#603e2d;--brand-soft:#f2e8df;background:#f7f6f4;color:#2d2926}
+      .theme-admin .main-area{background:#f7f6f4}
+      .theme-admin .page-heading{margin-bottom:22px}
+      .theme-admin .page-heading h1{font-size:clamp(30px,2.4vw,38px);letter-spacing:-1.2px}
+      .theme-admin .page-heading p{max-width:760px;color:#706963;font-size:15px}
+      .theme-admin .eyebrow{font-size:11px;font-weight:700}
+      .theme-admin .topbar{min-height:62px}
+      .theme-admin .breadcrumb,.theme-admin .top-primary-nav button{font-size:13px}
+      .theme-admin .workspace-select{padding:12px}
+      .theme-admin .nav-item{min-height:42px;padding:10px 11px;font-size:14px}
+      .theme-admin .nav-heading{font-size:11px;letter-spacing:1px}
+      .theme-admin .platform-mode-banner{padding:15px 17px;border-radius:12px;box-shadow:0 3px 12px #30241b08}
+      .theme-admin .platform-mode-banner b{font-size:13px}
+      .theme-admin .platform-mode-banner p{font-size:13px}
+      .theme-admin .stats-grid{gap:15px;margin-bottom:24px}
+      .theme-admin .stat-card{padding:17px 18px;min-height:138px;border-radius:14px;box-shadow:0 5px 18px #30241b08}
+      .theme-admin .stat-label{font-size:13px}
+      .theme-admin .stat-value{font-size:30px;letter-spacing:-.7px}
+      .theme-admin .stat-note{font-size:12px}
+      .theme-admin .panel{border-color:#e8e2dc;border-radius:15px;box-shadow:0 7px 22px #30241b0a}
+      .theme-admin .card-title h3{font-size:15px}
+      .theme-admin .data-table{min-width:620px}
+      .theme-admin .data-table th{padding:13px 12px;color:#756c65;font-size:11px;letter-spacing:.7px}
+      .theme-admin .data-table td{padding:14px 12px;color:#514b46;font-size:13px;line-height:1.5}
+      .theme-admin .data-table td b{font-size:13px}
+      .theme-admin .data-table td small{color:#77706a;font-size:12px}
+      .theme-admin .data-table tbody tr{transition:background-color .16s ease}
+      .theme-admin .data-table tbody tr:hover{background:#faf6f2}
+      .theme-admin .people-toolbar{padding-bottom:14px}
+      .theme-admin .inbox-search{min-height:42px}
+      .theme-admin .inbox-search input,.theme-admin input,.theme-admin select{font-size:13px}
+      .theme-admin .btn,.theme-admin button.filter-chip{font-size:13px}
+      .theme-admin .platform-finance-note{padding:15px 17px;border-radius:12px}
+      .theme-admin .platform-finance-note b{font-size:12px}
+      .theme-admin .platform-finance-note p,.theme-admin .platform-finance-note small{font-size:12px;line-height:1.55}
+      .theme-admin .sidebar{background:#211f1d;border-right-color:#34302d}
+      .theme-admin .workspace-select{border-color:#4a413b;background:#2a2724}
+      .theme-admin .sidebar .logo-mark{color:#fff}
+      .theme-admin .nav-item{color:#e3ded9}
+      .theme-admin .nav-item:hover{background:#342e29}
+      .theme-admin .nav-item.active{background:#f4eee8;color:#543a2c}
+      .theme-admin :focus-visible{outline:3px solid #b7794d;outline-offset:2px}
+      @media(max-width:900px){.theme-admin .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:700px){.theme-admin .page-heading{margin-bottom:17px}.theme-admin .page-heading h1{font-size:29px}.theme-admin .page-heading p{font-size:14px}.theme-admin .data-table{min-width:660px}.theme-admin .stats-grid{gap:10px}.theme-admin .stat-card{min-height:120px;padding:14px}.theme-admin .panel{border-radius:12px}}
+      @media(prefers-reduced-motion:reduce){.theme-admin *{scroll-behavior:auto!important;transition:none!important}}
     </style>
     <script>
       // Keep LMS/Portal as the selected destination, then route after LMS sign-in succeeds.
