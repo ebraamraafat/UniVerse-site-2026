@@ -906,7 +906,7 @@ input[type=checkbox],input[type=radio]{inline-size:18px;block-size:18px;accent-c
 </style>
 </head>
 <body>
-<script id="uv-gate">(function(){try{if(sessionStorage.getItem("uvPortal")==="1")return;}catch(e){return;}location.replace("portal-login.html");})();</script>
+<script id="uv-gate">(function(){try{if(sessionStorage.getItem("uvPortal")==="1")return;var session=JSON.parse(localStorage.getItem("universe-session")||"null");if(session&&session.user&&session.user.role==="student"){sessionStorage.setItem("uvPortal","1");sessionStorage.setItem("uvPortalUser","2023413");return;}}catch(e){}location.replace("portal-login.html");})();</script>
 
 <a class="skiplink" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
 <div id="prog"></div>
