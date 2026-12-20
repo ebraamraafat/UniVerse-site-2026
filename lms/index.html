@@ -19,12 +19,17 @@
       @media(max-width:600px){.uv-destination{margin:10px 0 14px}}
     </style>
     <script>
-      // Add a destination choice to each role on the LMS sign-in screen.
+      // Keep LMS/Portal as the selected destination, then route after LMS sign-in succeeds.
       (()=>{
-        const portalTargets={student:"../portal-login.html",doctor:"../doctor.html"};
+        const portalTargets={student:"../portal.html",doctor:"../doctor.html"};
+        let currentRole="student", destination="lms";
         function install(){
           const picker=document.querySelector('.login-box .role-picker');
           if(!picker)return;
+          const active=picker.querySelector('[role="tab"][aria-selected="true"]');
+          if(!active)return;
+          const roleText=active.textContent.trim().toLowerCase();
+          const roleKey=/administrator/i.test(roleText)?'admin':/doctor|ta/i.test(roleText)?'doctor':'student';
           let choices=picker.nextElementSibling;
           if(!choices||!choices.classList.contains('uv-destination')){
             choices=document.createElement('div');choices.className='uv-destination';choices.setAttribute('aria-label','Choose a service');
@@ -32,23 +37,29 @@
             picker.insertAdjacentElement('afterend',choices);
             choices.addEventListener('click',event=>{
               const button=event.target.closest('button[data-destination]');if(!button)return;
-              const role=picker.querySelector('[role="tab"][aria-selected="true"]');
-              const roleKey=role&&role.className.includes('selected')?role.textContent.trim().toLowerCase():'';
-              const destination=button.dataset.destination;
-              if(destination==='portal'){
-                const isDoctor=/doctor|ta/i.test(roleKey);
-                location.href=portalTargets[isDoctor?'doctor':'student'];return;
-              }
+              if(button.dataset.destination==='portal'&&currentRole==='admin')return;
+              destination=button.dataset.destination;
               choices.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
             });
           }
-          const active=picker.querySelector('[role="tab"][aria-selected="true"]');
-          const isAdmin=active&&/administrator/i.test(active.textContent);
+          if(roleKey!==currentRole){currentRole=roleKey;destination='lms';}
           const portal=choices.querySelector('[data-destination="portal"]');
-          if(portal)portal.hidden=!!isAdmin;
-          choices.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.destination==='lms')));
+          if(portal)portal.hidden=roleKey==='admin';
+          if(roleKey==='admin')destination='lms';
+          choices.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.destination===destination)));
         }
-        new MutationObserver(install).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
+        document.addEventListener('submit',event=>{
+          if(!event.target.matches('.login-form'))return;
+          try{sessionStorage.setItem('uvLoginDestination',JSON.stringify({role:currentRole,destination}));}catch(_){}
+        },true);
+        new MutationObserver(()=>{
+          install();
+          const loginIntent=(()=>{try{return JSON.parse(sessionStorage.getItem('uvLoginDestination')||'null')}catch(_){return null}})();
+          if(loginIntent&&loginIntent.destination==='portal'&&!document.querySelector('.login-page')){
+            sessionStorage.removeItem('uvLoginDestination');
+            location.href=portalTargets[loginIntent.role==='doctor'?'doctor':'student'];
+          }
+        }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
         document.addEventListener('DOMContentLoaded',install);install();
       })();
     </script>
