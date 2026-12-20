@@ -10,13 +10,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-8"></script>
+    <script defer src="./assets/index-CnrHmbx9.js?v=admin-demo-9"></script>
     <style>
-      .uv-destination{display:flex;gap:10px;margin:14px 0 18px}
-      .uv-destination button{flex:1;min-height:42px;border:1px solid #ded8cf;border-radius:10px;background:#fff;color:#62564c;font:600 13px inherit;cursor:pointer;transition:.18s}
-      .uv-destination button:hover{border-color:#795547;color:#795547}
+      .uv-destination{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 18px;padding:12px 13px 13px;border:1px solid #e8ddd3;border-radius:13px;background:linear-gradient(135deg,#f7f1eb,#fffdfa);animation:uv-subnav-open .2s ease-out}
+      .uv-subnav-label{grid-column:1/-1;margin:0 2px 1px;color:#8a6b5d;font:700 10px Manrope,DM Sans,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+      .uv-destination button{min-height:42px;border:1px solid #ded8cf;border-radius:10px;background:#fff;color:#62564c;font:600 13px inherit;cursor:pointer;transition:.18s}
+      .uv-destination button:hover{border-color:#795547;color:#795547;transform:translateY(-1px)}
       .uv-destination button[aria-pressed="true"]{background:#795547;border-color:#795547;color:#fff;box-shadow:0 5px 14px #79554733}
-      @media(max-width:600px){.uv-destination{margin:10px 0 14px}}
+      .uv-destination button[hidden]{display:none}
+      @keyframes uv-subnav-open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+      @media(max-width:600px){.uv-destination{margin:0 0 14px;gap:7px;padding:10px}.uv-destination button{min-height:40px}}
       /* Admin workspace readability and hierarchy */
       .theme-admin{font-size:14px}
       .theme-admin .page-heading h1{font-family:Manrope,DM Sans,sans-serif;font-size:clamp(28px,2.2vw,34px);letter-spacing:-1px;line-height:1.15}
@@ -127,8 +130,8 @@
           const roleKey=/administrator/i.test(roleText)?'admin':/doctor|ta/i.test(roleText)?'doctor':'student';
           let choices=picker.nextElementSibling;
           if(!choices||!choices.classList.contains('uv-destination')){
-            choices=document.createElement('div');choices.className='uv-destination';choices.setAttribute('aria-label','Choose a service');
-            choices.innerHTML='<button type="button" data-destination="lms" aria-pressed="true">LMS</button><button type="button" data-destination="portal" aria-pressed="false">Portal</button>';
+            choices=document.createElement('div');choices.className='uv-destination';choices.setAttribute('role','group');choices.setAttribute('aria-label','Choose a destination');
+            choices.innerHTML='<span class="uv-subnav-label"></span><button type="button" data-destination="lms" aria-pressed="true">LMS</button><button type="button" data-destination="portal" aria-pressed="false">Portal</button>';
             picker.insertAdjacentElement('afterend',choices);
             choices.addEventListener('click',event=>{
               const button=event.target.closest('button[data-destination]');if(!button)return;
@@ -138,6 +141,8 @@
             });
           }
           if(roleKey!==currentRole){currentRole=roleKey;destination='lms';}
+          const label=choices.querySelector('.uv-subnav-label');
+          if(label)label.textContent=roleKey==='admin'?'Administrator · destinations':roleKey==='doctor'?'Doctor / TA · destinations':'Student · destinations';
           const portal=choices.querySelector('[data-destination="portal"]');
           if(portal)portal.hidden=roleKey==='admin';
           if(roleKey==='admin')destination='lms';
